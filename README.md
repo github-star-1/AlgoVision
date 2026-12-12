@@ -4,7 +4,17 @@
 
 AlgoVision 用可回放的动画展示算法如何改变数据。你可以在同一组输入上比较两种排序，回退到一次页面置换前查看内存，也可以跟随 Transformer 逐词生成译文。每一步都配有中文说明和同步高亮的伪代码。
 
-[下载源码 ZIP](https://github.com/github-star-1/AlgoVision/archive/refs/heads/main.zip) · [安装与使用教程](docs/GETTING_STARTED.md) · [演示目录与课堂实验](docs/DEMOS.md) · [开发与验证记录](docs/AGENT_LOG.md)
+[AI 项目交接](AI_CONTEXT.md) · [下载源码 ZIP](https://github.com/github-star-1/AlgoVision/archive/refs/heads/main.zip) · [安装与使用教程](docs/GETTING_STARTED.md) · [演示目录与课堂实验](docs/DEMOS.md) · [开发与验证记录](docs/AGENT_LOG.md)
+
+## AI 项目交接
+
+**首次接手请先读 [AI_CONTEXT.md](AI_CONTEXT.md)**。其中包含项目现状、阅读顺序、可复制的提示词和一道用于核对理解的 Transformer 问题。将这个文件的 GitHub 链接发给同学或能访问仓库的 AI 即可开始。
+
+| 任务 | 推荐阅读 |
+| --- | --- |
+| 理解程序如何运行、定位源码与测试 | [架构与帧接口](docs/ARCHITECTURE.md) · [代码地图](docs/CODE_MAP.md) |
+| 修改界面、排查缺陷、验证改动 | [界面规范](docs/DESIGN.md) · [开发与验证](docs/DEVELOPMENT.md) |
+| 撰写报告、准备答辩和录屏 | [设计决策与证据](docs/DECISIONS.md) · [交付进度与分工建议](docs/ROADMAP.md) |
 
 ## 快速开始
 
