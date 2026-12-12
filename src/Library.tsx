@@ -1,3 +1,5 @@
+import {AI} from './extra/AIView'
+import {Brain} from 'lucide-react'
 import {Extra} from './extra/Extra'
 import {Cpu, Blocks, Repeat2} from 'lucide-react'
 import {
@@ -22,9 +24,11 @@ export const sections = [
   ['backtrack', '回溯算法', Undo2],
   ['advanced','进阶算法',Blocks],
   ['os','操作系统',Cpu],
+  ['ai','人工智能',Brain],
 ] as const
 
 export const catalog = {
+  ai:[['ai0','机器学习',ChartNoAxesColumn],['ai1','神经网络与优化',Network],['ai2','智能搜索',Search],['ai3','计算机视觉',Grid3X3],['ai4','语言模型',Brain]],
   advanced:[['ds0','进阶排序',ListOrdered],['ds1','树与索引',Network],['ds2','图论进阶',Waypoints],['ds3','字符串与递推',Table2],['ds4','贪心与递归',Undo2]],
   os:[['os0','进程调度',Cpu],['os1','页面置换',Repeat2],['os2','内存分配',Blocks],['os3','磁盘调度',LocateFixed],['os4','资源与同步',Link2]],
   search: [['linear','顺序查找',ScanSearch],['binary','二分查找',LocateFixed]],
@@ -41,6 +45,7 @@ export type Topic = typeof catalog[keyof typeof catalog][number][0]
 
 export function Library({id}: {id:Topic}) {
   switch (id) {
+    case 'ai0': case 'ai1': case 'ai2': case 'ai3': case 'ai4': return <AI key={id} group={id}/>
     case 'ds0': case 'ds1': case 'ds2': case 'ds3': case 'ds4':
     case 'os0': case 'os1': case 'os2': case 'os3': case 'os4': return <Extra key={id} group={id}/>
     case 'linear': case 'binary': return <SearchLab id={id}/>

@@ -15,6 +15,7 @@ import { Notes } from './sorting/Notes'
 import './style.css'
 import './lab.css'
 import './extra/extra.css'
+import './extra/ai.css'
 
 function Logo() {
   return <div className="brand" aria-label="AlgoVision">
@@ -51,7 +52,7 @@ function App() {
   const [second, secondSet] = useState<SortId>('quick')
   const [category, setCategory] = useState<Category>('sorting')
   const [choices, setChoices] = useState<{[K in keyof typeof catalog] : typeof catalog[K][number][0]}>({
-    advanced:'ds0', os:'os0', search:'linear', structures:'stack', graph:'bfs', dp:'knapsack', backtrack:'queens',
+    ai:'ai0', advanced:'ds0', os:'os0', search:'linear', structures:'stack', graph:'bfs', dp:'knapsack', backtrack:'queens',
   })
   const compare = category === 'comparison'
   const special = category === 'sorting' || compare ? null : category

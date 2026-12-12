@@ -1,0 +1,127 @@
+.ai-options {
+  margin: 10px 0;
+}
+.ai-plot {
+  display: block;
+  width: 100%;
+  max-height: 263px;
+  margin: auto;
+}
+.ai-plot text {
+  font-size: 15px;
+  text-anchor: middle;
+  fill: var(--text);
+}
+.ai-cross {
+  transition: transform 0.35s;
+}
+.ai-matrices {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 5%;
+  align-items: center;
+  margin: auto 0;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+.ai-att {
+  margin: auto;
+  text-align: center;
+  width: min(100%, 420px);
+  color: var(--text);
+}
+.ai-grid {
+  margin-top: 12px;
+  display: grid;
+  gap: 4px;
+  font-size: clamp(11px, 1vw, 15px);
+  font-variant-numeric: tabular-nums;
+}
+.ai-grid div {
+  display: grid;
+  place-items: center;
+  height: clamp(28px, 3vw, 42px);
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+.ai-grid .marked {
+  box-shadow: inset 0 0 0 2px #ec892c;
+}
+@media (max-width: 660px) {
+  .ai-matrices {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .ai-grid {
+    gap: 3px;
+  }
+  .ai-plot text {
+    font-size: 20px;
+  }
+}
+@media (min-width: 601px) and (max-width: 1380px) {
+  .top nav button svg {
+    display: none;
+  }
+  .top nav {
+    gap: 6px;
+  }
+}
+@media (min-width: 851px) and (max-width: 980px) {
+  .top nav {
+    gap: 3px;
+    margin-left: 5px;
+  }
+  .top nav button {
+    padding-inline: 0;
+  }
+  .top .help span {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .top nav {
+    grid-template-columns: repeat(5, 1fr);
+    height: 78px;
+    gap: 1px;
+  }
+  .top nav button {
+    font-size: 12px;
+    padding: 0;
+  }
+  .top nav button svg {
+    display: none;
+  }
+  :root {
+    --header: 136px;
+  }
+}
+@media (max-width: 355px) {
+  .top nav button {
+    font-size: 11px;
+  }
+}
+.ai-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.ai-panel:has(.bar) .ex-strip b,
+.lab-canvas:has(.ai-att) .ex-strip b {
+  flex: 1;
+  min-width: 62px;
+  max-width: none;
+}
+.lab-canvas:has(.ai-att) .ex-strip b {
+  min-width: 95px;
+}
+.ai-panel:has(.bar) .ex-strip {
+  width: 100%;
+}
+@media (min-width: 1100px) and (max-width: 1380px) {
+  .top nav {
+    gap: 1.3vw;
+  }
+}

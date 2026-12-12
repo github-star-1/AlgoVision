@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
-    "test:ui": "npm run build && node tests/playback.mjs && node tests/library.mjs && node --experimental-strip-types tests/extra.mjs"
+    "test:ui": "npm run build && node tests/playback.mjs && node tests/library.mjs && node --experimental-strip-types tests/extra.mjs && node --experimental-strip-types tests/ai.mjs"
   },
   "engines": {
     "node": ">=22.13.0"
