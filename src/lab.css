@@ -1,0 +1,118 @@
+/* 不同类型的演示共用导航、播放面板与工具样式 */
+.top nav {gap:clamp(12px,1.55vw,30px);margin-left:clamp(26px,4vw,72px)}
+.top nav button {white-space:nowrap;gap:7px;font-size:14px;padding-inline:3px}
+.top nav button:nth-child(2) {order:2}
+.top nav button:nth-child(2)::before {position:absolute;content:"";height:17px;border-left:1px solid var(--line);left:clamp(-15px,-.78vw,-6px)}
+.top nav button:nth-child(2) svg {color:var(--theme)}
+.top .utilities {padding-left:12px}
+.top nav button[aria-pressed=true]::after {bottom:0}
+.topics {display:flex; flex-wrap:wrap; gap:10px}
+.topics button {min-width:98px}
+.workspace.lab-workspace {height:auto; min-height:var(--main)}
+.lab-workspace .studio {height:auto;min-height:var(--main)}
+.lab-workspace .stage {gap:14px}
+.lab-workspace .notes .source {min-height:230px}
+.lab-workspace .theory dl {grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.lab-workspace .theory dd {font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.lab-workspace .theory dt {font-size:12px}
+.lab-workspace .code-row code {font-size:13px}
+.lab-workspace .line-num {margin-right:16px}
+.lab-canvas {display:flex;flex-direction:column;min-height:320px;flex:1;position:relative;min-width:0}
+.lab-workspace .stage-head {container-type:inline-size}
+.lab-workspace .stage-head h1 {min-width:0}
+.lab-workspace .explain {overflow-wrap:anywhere}
+.lab-workspace .explain span:last-child {min-width:0}
+.focus .lab-workspace {min-height:calc(100svh - 48px);height:auto}
+.lab-input, .lab-btn {font-size:13px;line-height:1.4;border-radius:8px;
+  border:1px solid var(--line);padding:7px 11px;background:var(--paper);color:var(--text);min-height:34px}
+.lab-btn {font-weight:550;display:inline-flex;gap:6px;white-space:nowrap}
+.lab-btn:disabled {cursor:default}
+.lab-btn:hover:not(:disabled),.lab-btn[aria-pressed=true] {background:var(--wash);border-color:color-mix(in srgb,var(--theme) 38%,transparent);color:var(--theme)}
+.lab-btn.primary {background:var(--brand);color:white;border-color:var(--brand)}
+.lab-btn.primary:hover:not(:disabled) {background:#5136d6;color:white}
+.lab-input {font-variant-numeric:tabular-nums;color:var(--ink);min-width:0}
+.lab-btn svg {width:15px;height:15px}
+.lab-row {display:flex;align-items:center;flex-wrap:wrap;gap:9px;font-size:13px;color:var(--text)}
+.lab-row label {display:flex;gap:7px;align-items:center;font-weight:500}
+.lab-row strong {color:var(--theme)}
+.lab-row .push {margin-left:auto}
+.lab-legend {display:flex;align-items:center;justify-content:center;gap:10px 21px;flex-wrap:wrap;font-size:12px;color:var(--text)}
+.lab-legend span {display:inline-flex;align-items:center;gap:6px}
+.lab-legend i {background:var(--brand);height:10px;width:10px;display:inline-block;border-radius:3px}
+.trace-info {display:flex;align-items:center;justify-content:space-around;gap:10px;flex-wrap:wrap;padding:10px 8px;background:var(--sub);border-radius:12px;font-size:13px;color:var(--text)}
+.trace-info b {color:var(--theme);margin-left:5px;font-variant-numeric:tabular-nums}
+.trace-info div {display:flex;align-items:center;gap:5px}
+.lab-validation {font-size:13px;color:#ce4a5e;margin:6px 0}
+[data-theme=dark] .lab-validation {color:#ff9da6}
+@media (min-width:941px) {
+  .lab-workspace .notes {height:0;min-height:100%}
+}
+@media (max-width:1170px) {
+  .top nav {margin-left:25px; gap:12px}
+  .top .help span {display:none}
+  .top .utilities {gap:10px}
+  .top .utilities button::before {display:none}
+  .top nav button {gap:5px}
+}
+@media (max-width:1050px) and (min-width:851px) {
+  .top nav button svg {display:none}
+  .top nav {gap:clamp(8px,1.55vw,15px)}
+  .top nav button {padding-inline:1px}
+}
+@media (max-width:940px) {
+  .lab-workspace .studio {min-height:530px}
+  .workspace.lab-workspace {min-height:0}
+  .lab-workspace .notes .source {min-height:0}
+  .topics {gap:7px}
+  .topics button {min-width:0}
+}
+@media (max-width:850px) {
+  :root {--header:100px}
+  .top .shell {flex-wrap:wrap;align-content:space-between}
+  .top .brand {height:54px}
+  .top .help span {display:inline}
+  .top nav {height:45px;flex:none;width:100%;justify-content:space-between;order:3;margin:0;gap:0}
+  .top nav button {padding:0;gap:5px;font-size:13px}
+  .top nav button:nth-child(2)::before {display:none}
+}
+@media (max-width:690px) {
+  .top nav button svg {display:none}
+  .lab-workspace .stage {gap:12px}
+  .lab-workspace .studio {min-height:0}
+  .lab-canvas {min-height:370px}
+  .lab-row {gap:7px}
+  .lab-btn,.lab-input {font-size:12px;padding:6px 9px;min-height:32px}
+  .topic-bar {height:auto}
+  .topics {flex:1;justify-content:start}
+  .topics button {flex:1;min-width:max-content}
+  .lab-legend {gap:6px 12px}
+  .lab-legend i {width:8px;height:8px}
+}
+@media (max-width:490px) {
+  :root {--header:128px}
+  .top nav {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px 6px;align-items:stretch;height:73px;padding-bottom:7px}
+  .top nav button {justify-content:flex-start;padding:0 5px;gap:4px;border-radius:7px}
+  .top nav button[aria-pressed=true] {background:var(--wash)}
+  .top nav button[aria-pressed=true]::after {display:none}
+  .top nav button svg {display:block;width:15px}
+  .topics:has(button:nth-child(5)) {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .topics:has(button:nth-child(5)) button {min-width:0}
+  .topics:has(button:nth-child(5)) button:nth-child(4) svg {display:none}
+  .topics:not(:has(button:nth-child(5))) button svg {display:none}
+  .topics button {font-size:12px}
+  .trace-info {gap:6px;font-size:12px}
+}
+@media (max-width:370px) {
+  .top nav button svg, .topics button svg {display:none}
+  .top nav button {justify-content:center}
+  .lab-btn,.lab-input {padding-inline:7px}
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-canvas * {animation-duration:0s !important; transition-duration:0s !important}
+}
+@media(min-width:941px) {
+  .lab-canvas:has(.mst) .mst {max-height:clamp(180px,calc(100svh - 580px),350px);margin:auto}
+  .pf-board {max-width:clamp(450px,calc((100svh - 534px)*2.333),900px)}
+  .pf-map {gap:8px}
+  .lab-workspace .stage {gap:11px}
+}
